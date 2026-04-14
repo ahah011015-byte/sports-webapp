@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>퇴근 후 운동 체험 매칭</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>퇴근 후 운동 체험 매칭</h1>
+        <p>초보자도 부담 없이 참여해보세요.</p>
+      </header>
+
+      <section class="card form-card">
+        <h2>운동 등록하기</h2>
+        <form id="exercise-form" novalidate>
+          <div class="form-grid">
+            <label>
+              운동 종류
+              <select id="type">
+                <option value="">선택하세요</option>
+                <option value="복싱">복싱</option>
+                <option value="풋살">풋살</option>
+                <option value="러닝">러닝</option>
+                <option value="요가">요가</option>
+                <option value="클라이밍">클라이밍</option>
+              </select>
+            </label>
+
+            <label>
+              시간
+              <input id="time" type="datetime-local" />
+            </label>
+
+            <label>
+              장소
+              <input id="place" type="text" placeholder="예: 강남 체육관" />
+            </label>
+
+            <label>
+              레벨
+              <select id="level">
+                <option value="">선택하세요</option>
+                <option value="입문">입문</option>
+                <option value="초급">초급</option>
+                <option value="중급">중급</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="form-warning" class="form-warning" aria-live="polite"></p>
+          <button type="submit" class="primary-btn">등록하기</button>
+        </form>
+      </section>
+
+      <section>
+        <div id="level-filters" class="level-filters">
+          <button class="filter-btn active" data-filter="전체">전체</button>
+          <button class="filter-btn" data-filter="초보">초보</button>
+          <button class="filter-btn" data-filter="입문">입문</button>
+          <button class="filter-btn" data-filter="경험자">경험자</button>
+        </div>
+        <div class="list-header">
+          <h2>운동 목록</h2>
+          <span id="count-badge">0개</span>
+        </div>
+        <div id="exercise-list" class="card-list"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
